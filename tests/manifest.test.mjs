@@ -10,7 +10,7 @@ const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
 
 test('the public package identity is isolated from existing session-delete plugins', () => {
   assert.equal(pkg.name, 'dsh-session-file-recycle')
-  assert.equal(pkg.version, '0.8.0')
+  assert.equal(pkg.version, '0.8.1')
   assert.equal(pkg.private, undefined)
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.author, 'AmyIrene')

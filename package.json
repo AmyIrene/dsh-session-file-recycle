@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-file-recycle",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "A recoverable bin for DSH conversations and their verified generated files and directories, with configurable storage.",
   "license": "MIT",
   "author": "AmyIrene",

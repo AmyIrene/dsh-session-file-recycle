@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1] - 2026-12-30
+
+### Fixed
+
+- Windows temporary directories reported with an 8.3 short name (for example `RUNNER~1`) are canonicalized before artifact-window discovery. Sibling files created in the same temporary directory are now recognized even when `TEMP` and the recorded references use different path forms.
+- Temporary test fixtures now use canonical paths, so Windows and Unix runs compare stored paths in the same way.
+
 ## [0.8.0] - 2026-12-29
 
 First public release.

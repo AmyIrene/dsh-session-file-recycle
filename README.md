@@ -40,7 +40,7 @@ dsh plugin --profile <your-profile> add dsh-session-file-recycle
 A release published less than 24 hours ago can be installed by naming its version, which avoids a package manager skipping it:
 
 ```sh
-dsh plugin --profile <your-profile> add dsh-session-file-recycle@0.8.0
+dsh plugin --profile <your-profile> add dsh-session-file-recycle@0.8.1
 ```
 
 GitHub source installation also works because the package needs no build step:

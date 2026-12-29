@@ -1090,7 +1090,13 @@ export async function apply(ctx, options = {}) {
         }
       }
     }
-    const temporaryRoot = path.resolve(tmpdir())
+    // Windows can report TEMP as an 8.3 short path (for example RUNNER~1),
+    // while references and the filesystem inventory use canonical long paths.
+    // Canonicalize the temporary root before containment checks so sibling
+    // artifacts created in the same temporary directory are discovered.
+    const resolvedTemporaryRoot = path.resolve(tmpdir())
+    let temporaryRoot = resolvedTemporaryRoot
+    try { temporaryRoot = await realpath(resolvedTemporaryRoot) } catch {}
     const externalRoots = new Set()
     for (const summary of targetSummaries) {
       for (const reference of summary.references ?? []) {

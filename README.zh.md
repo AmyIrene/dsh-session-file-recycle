@@ -40,7 +40,7 @@ dsh plugin --profile <你的 profile> add dsh-session-file-recycle
 刚发布不足 24 小时的新版本可以显式指定版本号，避免包管理器跳过它：
 
 ```sh
-dsh plugin --profile <你的 profile> add dsh-session-file-recycle@0.8.0
+dsh plugin --profile <你的 profile> add dsh-session-file-recycle@0.8.1
 ```
 
 也可以直接安装 GitHub 源码（本包没有构建步骤）：
