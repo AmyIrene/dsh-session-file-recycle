@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict'
-import { link, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { link, mkdtemp as makeTempDirectory, realpath, rm, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { __test } from '../index.js'
+
+// Match the canonical paths the plugin stores on Windows, where mkdtemp may
+// return an 8.3 short path such as RUNNER~1.
+async function mkdtemp(prefix) {
+  return realpath(await makeTempDirectory(prefix))
+}
 
 test('native deletion set includes subagents and side conversations, not forks or rewinds', () => {
   const headers = [

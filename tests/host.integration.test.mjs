@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict'
-import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp as makeTempDirectory, readFile, readdir, realpath, rm, stat, writeFile } from 'node:fs/promises'
 import { homedir, tmpdir } from 'node:os'
 import path from 'node:path'
 import { Readable } from 'node:stream'
 import test from 'node:test'
 import { apply } from '../index.js'
+
+// Windows can hand back an 8.3 short path from mkdtemp while the plugin stores
+// canonical paths. Canonicalizing fixtures keeps assertions about stored paths
+// platform-independent and matches what users see in DSH.
+async function mkdtemp(prefix) {
+  return realpath(await makeTempDirectory(prefix))
+}
 
 function table() {
   const values = new Map()
