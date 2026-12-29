@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Session and file recycle bin",
+    "description": "Adds a recycle bin and a Delete conversation action after Archive. Recycle or permanently delete conversations, verified generated files, manual-only related items, and classified directories; files are rechecked before execution. The bin defaults to the DSH installation drive on Windows (user home elsewhere) and can be changed in Recycle-bin settings.",
+    "detail": "docs/DETAIL.md"
+  }
+}

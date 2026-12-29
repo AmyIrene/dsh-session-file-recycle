@@ -1,0 +1,3 @@
+- insert:
+    - id: session-file-recycle
+      name: dsh-session-file-recycle
