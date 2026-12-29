@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { link, mkdtemp, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { homedir, tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { __test } from '../index.js'
@@ -27,9 +27,17 @@ test('path containment rejects siblings, parents and absolute escapes', () => {
 })
 
 test('filesystem roots, home directories and DSH data directories are not tracked roots', () => {
-  assert.equal(__test.forbiddenRoot(path.parse(process.cwd()).root), true)
-  assert.equal(__test.forbiddenRoot(process.env.USERPROFILE ?? process.env.HOME), true)
-  assert.equal(__test.forbiddenRoot(path.join(process.env.DSH_PROFILE_DIR ?? '', 'nested')), true)
+  const previousProfile = process.env.DSH_PROFILE_DIR
+  const profile = path.join(tmpdir(), 'dsh-session-file-recycle-profile-sentinel')
+  process.env.DSH_PROFILE_DIR = profile
+  try {
+    assert.equal(__test.forbiddenRoot(path.parse(process.cwd()).root), true)
+    assert.equal(__test.forbiddenRoot(homedir()), true)
+    assert.equal(__test.forbiddenRoot(path.join(profile, 'nested')), true)
+  } finally {
+    if (previousProfile === undefined) delete process.env.DSH_PROFILE_DIR
+    else process.env.DSH_PROFILE_DIR = previousProfile
+  }
 })
 
 test('fingerprints detect changes and linked files are refused', async () => {
