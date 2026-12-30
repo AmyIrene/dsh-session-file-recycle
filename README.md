@@ -20,7 +20,7 @@ See [feature details](docs/DETAIL.md) for the complete rules.
 
 ## Compatibility and installation
 
-Supported DSH range: `^0.4.0-rc.1` (the current DSH 0.4.x line). This project is verified on Windows with DSH `0.4.0-rc.1`. There is no build step, third-party runtime package, or network service to install.
+Supported DSH range: `^0.4.0-rc.1` (the DSH 0.4.x line, including `0.4.0-rc.2`). The project is verified on Windows with DSH `0.4.0-rc.1`; version 0.8.5 was also verified on DSH `0.4.0-rc.2` for loading and running, including the delete-dialog summary and its updates when switching presets. There is no build step, third-party runtime package, or network service to install.
 
 ### From the plugin market
 

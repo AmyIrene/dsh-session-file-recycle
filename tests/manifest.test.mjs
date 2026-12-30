@@ -54,6 +54,15 @@ test('recycle-bin settings uses the DSH directory picker instead of a browser-on
   assert.doesNotMatch(client, /webkitdirectory/)
 })
 
+test('compatibility notes record DSH 0.4.0-rc.2 verification in both languages', async () => {
+  const english = await readFile(path.join(root, 'README.md'), 'utf8')
+  const chinese = await readFile(path.join(root, 'README.zh.md'), 'utf8')
+  assert.match(english, /verified on DSH `0\.4\.0-rc\.2`/)
+  assert.match(chinese, /在 DSH `0\.4\.0-rc\.2` 上验证/)
+  assert.match(english, /version 0\.8\.5/)
+  assert.match(chinese, /0\.8\.5 版本/)
+})
+
 test('the deletion summary breaks down the selected file categories and directory contents', async () => {
   const client = await readFile(path.join(root, 'client.js'), 'utf8')
   for (const field of ['intermediateFiles', 'deliveredFiles', 'deliveredDirs', 'dependencyDirs', 'manualFiles']) {

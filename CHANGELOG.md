@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+
+- Recorded that version 0.8.5 is verified with DSH `0.4.0-rc.2`: the plugin loads and runs, the delete-dialog summary displays selected categories, and it updates when the preset changes.
+
 ## [0.8.5] - 2026-12-31
 
 ### Changed
