@@ -154,6 +154,8 @@ window.__ModuleLoader__.load({
         'dialog.summaryFilesDelete': '{f} file(s) permanently deleted',
         'dialog.summaryFilesDeleteDirs': '{f} file(s) and {d} directory(ies) permanently deleted',
         'dialog.summaryNoFiles': 'No files to handle',
+        'dialog.summaryCategoriesLabel': 'Selected categories',
+        'dialog.summaryDirectoryCount': '{d} directory(ies) · {f} file(s) inside',
         'dialog.customOpen': 'Customize or choose manually…',
         'dialog.customContinue': 'Continue customizing',
         'dialog.customCollapse': 'Hide custom options',
@@ -469,6 +471,8 @@ window.__ModuleLoader__.load({
         'dialog.summaryFilesDelete': '{f} 个文件永久删除',
         'dialog.summaryFilesDeleteDirs': '{f} 个文件、{d} 个目录永久删除',
         'dialog.summaryNoFiles': '没有可处理的文件',
+        'dialog.summaryCategoriesLabel': '已选类别',
+        'dialog.summaryDirectoryCount': '{d} 个目录（含 {f} 个文件）',
         'dialog.customOpen': '自定义或手动选择…',
         'dialog.customContinue': '继续自定义',
         'dialog.customCollapse': '收起自定义选项',
@@ -875,6 +879,12 @@ window.__ModuleLoader__.load({
       .sd-summary-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:start;font-size:13px}
       .sd-summary-label{color:var(--dsw-alias-label-secondary,#666)}
       .sd-summary-value{color:var(--dsw-alias-label-primary,#111);overflow-wrap:anywhere}
+      .sd-summary-breakdown{margin-top:10px;padding-top:9px;border-top:1px solid var(--dsw-alias-border-l1,#ddd)}
+      .sd-summary-breakdown-title{margin:0 0 5px;font-size:11.5px;font-weight:600;color:var(--dsw-alias-label-secondary,#666)}
+      .sd-summary-breakdown-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+      .sd-summary-breakdown-item{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:12.5px;line-height:1.4}
+      .sd-summary-breakdown-label{min-width:0;color:var(--dsw-alias-label-primary,#111);overflow-wrap:anywhere}
+      .sd-summary-breakdown-value{flex:none;margin-left:auto;font-weight:600;color:var(--dsw-alias-label-primary,#111);font-variant-numeric:tabular-nums;white-space:nowrap}
       .sd-summary-note{margin:10px 0 0;font-size:12px;color:var(--dsw-alias-label-secondary,#666);line-height:1.45}
       .sd-summary-note[data-tone="danger"]{color:var(--dsw-alias-state-error-primary,#c62828)}
       .sd-advanced{margin-top:14px;padding-top:14px;border-top:1px solid var(--dsw-alias-border-l1,#ddd)}
@@ -1684,6 +1694,30 @@ window.__ModuleLoader__.load({
             })
           }
         }
+        const selectedDeliveredDirFiles = (categories.deliveredDirs?.items ?? [])
+          .filter(item => (selection.deliveredDirs ?? []).includes(item.id))
+          .reduce((sum, item) => sum + Number(item.fileCount || 0), 0)
+        const selectedDependencyDirFiles = (categories.dependencyDirs?.items ?? [])
+          .filter(item => (selection.dependencyDirs ?? []).includes(item.id))
+          .reduce((sum, item) => sum + Number(item.fileCount || 0), 0)
+        const summaryBreakdown = fileChoice === 'keep' ? [] : [
+          { key: 'intermediate', label: t('dialog.categoryIntermediate'), count: Number(counts.intermediateFiles || 0) },
+          { key: 'deliveredFiles', label: t('dialog.categoryDeliveredFiles'), count: Number(counts.deliveredFiles || 0) },
+          {
+            key: 'deliveredDirs', label: t('dialog.categoryDeliveredDirs'),
+            count: Number(counts.deliveredDirs || 0), files: selectedDeliveredDirFiles,
+          },
+          {
+            key: 'dependencyDirs', label: t('dialog.categoryDependencyDirs'),
+            count: Number(counts.dependencyDirs || 0), files: selectedDependencyDirFiles,
+          },
+          { key: 'manualFiles', label: t('dialog.categoryManual'), count: Number(counts.manualFiles || 0) },
+        ].filter(item => item.count > 0).map(item => ({
+          ...item,
+          value: item.files === undefined
+            ? String(item.count)
+            : t('dialog.summaryDirectoryCount', { d: item.count, f: item.files }),
+        }))
         const actionWarning = fileChoice === 'recycle' && hasUnsupportedDirectory
           ? { tone: 'danger', text: t('dialog.actionRecycleCrossVolume') }
           : conversationChoice === 'delete' || fileChoice === 'delete'
@@ -1795,6 +1829,16 @@ window.__ModuleLoader__.load({
               h('div', { className: 'sd-summary-row' },
                 h('span', { className: 'sd-summary-label' }, t('dialog.summaryFilesLabel')),
                 h('span', { className: 'sd-summary-value' }, summaryFiles))),
+            summaryBreakdown.length > 0
+              ? h('div', { className: 'sd-summary-breakdown' },
+                h('div', { className: 'sd-summary-breakdown-title' }, t('dialog.summaryCategoriesLabel')),
+                h('ul', { className: 'sd-summary-breakdown-list' },
+                  summaryBreakdown.map(item => h('li', {
+                    key: item.key, className: 'sd-summary-breakdown-item',
+                  },
+                  h('span', { className: 'sd-summary-breakdown-label' }, item.label),
+                  h('span', { className: 'sd-summary-breakdown-value' }, item.value)))))
+              : null,
             actionWarning !== null
               ? h('p', {
                 className: 'sd-summary-note', 'data-tone': actionWarning.tone, role: 'note',

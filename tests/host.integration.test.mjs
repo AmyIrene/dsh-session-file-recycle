@@ -431,6 +431,11 @@ test('an older untracked conversation can manually recycle a pre-existing worksp
     assert.equal(selected.status, 200, JSON.stringify(selected.body))
     assert.equal(selected.body.plan.manualFiles.length, 1)
     assert.equal(selected.body.plan.manualFiles[0].manual, true)
+    assert.equal(selected.body.plan.selectedCounts.manualFiles, 1)
+    assert.equal(selected.body.plan.selectedCounts.intermediateFiles, 0)
+    assert.equal(selected.body.plan.selectedCounts.deliveredFiles, 0)
+    assert.equal(selected.body.plan.selectedCounts.deliveredDirs, 0)
+    assert.equal(selected.body.plan.selectedCounts.dependencyDirs, 0)
     const item = await h.request('execute', {
       token: selected.body.plan.token, conversation: 'recycle', files: 'recycle',
     })
@@ -1095,6 +1100,11 @@ test('classified delivered and dependency directories are whole-tree recycle cat
     assert.equal(selected.status, 200, JSON.stringify(selected.body))
     assert.equal(selected.body.plan.selectedCounts.files, 3)
     assert.equal(selected.body.plan.selectedCounts.directories, 2)
+    assert.equal(selected.body.plan.selectedCounts.intermediateFiles, 0)
+    assert.equal(selected.body.plan.selectedCounts.deliveredFiles, 0)
+    assert.equal(selected.body.plan.selectedCounts.deliveredDirs, 1)
+    assert.equal(selected.body.plan.selectedCounts.dependencyDirs, 1)
+    assert.equal(selected.body.plan.selectedCounts.manualFiles, 0)
     const recycled = await h.request('execute', {
       token: selected.body.plan.token,
       conversation: 'delete',
@@ -1365,6 +1375,11 @@ test('file presets include only independently verified conversation-new files', 
     assert.deepEqual(plan.selection.manualFiles, [])
     assert.equal(plan.selectedCounts.files, 2)
     assert.equal(plan.selectedCounts.directories, 0)
+    assert.equal(plan.selectedCounts.intermediateFiles, 1)
+    assert.equal(plan.selectedCounts.deliveredFiles, 1)
+    assert.equal(plan.selectedCounts.deliveredDirs, 0)
+    assert.equal(plan.selectedCounts.dependencyDirs, 0)
+    assert.equal(plan.selectedCounts.manualFiles, 0)
 
     const kept = await h.request('selection/set', {
       token: plan.token,
@@ -1379,6 +1394,8 @@ test('file presets include only independently verified conversation-new files', 
     assert.deepEqual(kept.body.plan.selection.dependencyDirs, [])
     assert.deepEqual(kept.body.plan.selection.manualFiles, [])
     assert.equal(kept.body.plan.selectedCounts.files, 1)
+    assert.equal(kept.body.plan.selectedCounts.intermediateFiles, 1)
+    assert.equal(kept.body.plan.selectedCounts.deliveredFiles, 0)
 
     const explicit = await h.request('selection/set', {
       token: kept.body.plan.token,

@@ -13,6 +13,7 @@ On Windows the default location is `deepseekharness recycle bin` on the DSH inst
 - **Explicit protection.** Delivered files are listed separately. Delivered program directories and program dependency directories are classified explicitly by the user. Delivered files that cannot be verified or that sit in classified directories, all classified directories, and other related files appear only under **Manually select only**.
 - **Recycle-bin management.** The **Recycle bin** page separates conversations from files. Restore, permanently delete, or empty each part; directories are restored as whole trees.
 - **Configurable location.** Changing the location affects only items recycled later. Nothing in either directory is moved, copied, or deleted.
+- **At-a-glance summary.** The processing summary shows how many intermediate files, delivered files, other associated files, and each kind of classified directory are selected. Directory rows also show how many files they contain.
 - **Loading optimizations.** The delete dialog analyses the session once. Preset and selection changes reuse that prepared plan. Classified directory statistics load on demand, while final confirmation still rechecks fingerprints and directory summaries.
 
 See [feature details](docs/DETAIL.md) for the complete rules.
@@ -40,7 +41,7 @@ dsh plugin --profile <your-profile> add dsh-session-file-recycle
 A release published less than 24 hours ago can be installed by naming its version, which avoids a package manager skipping it:
 
 ```sh
-dsh plugin --profile <your-profile> add dsh-session-file-recycle@0.8.1
+dsh plugin --profile <your-profile> add dsh-session-file-recycle@0.8.5
 ```
 
 GitHub source installation also works because the package needs no build step:

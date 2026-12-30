@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.5] - 2026-12-31
+
+### Changed
+
+- The delete dialog's processing summary now lists each selected file category with its count. Selected delivered-program and program-dependency directories also show how many files they contain.
+
 ## [0.8.1] - 2026-12-30
 
 ### Fixed

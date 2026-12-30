@@ -10,7 +10,7 @@ const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'))
 
 test('the public package identity is isolated from existing session-delete plugins', () => {
   assert.equal(pkg.name, 'dsh-session-file-recycle')
-  assert.equal(pkg.version, '0.8.1')
+  assert.equal(pkg.version, '0.8.5')
   assert.equal(pkg.private, undefined)
   assert.equal(pkg.license, 'MIT')
   assert.equal(pkg.author, 'AmyIrene')
@@ -52,4 +52,16 @@ test('recycle-bin settings uses the DSH directory picker instead of a browser-on
   assert.match(client, /'page\.settingsChooseFolder': 'Choose folder…'/)
   assert.match(client, /'page\.settingsChooseFolder': '选择文件夹…'/)
   assert.doesNotMatch(client, /webkitdirectory/)
+})
+
+test('the deletion summary breaks down the selected file categories and directory contents', async () => {
+  const client = await readFile(path.join(root, 'client.js'), 'utf8')
+  for (const field of ['intermediateFiles', 'deliveredFiles', 'deliveredDirs', 'dependencyDirs', 'manualFiles']) {
+    assert.match(client, new RegExp(`counts\\.${field}\\b`))
+  }
+  assert.match(client, /selectedDeliveredDirFiles/)
+  assert.match(client, /selectedDependencyDirFiles/)
+  assert.match(client, /'dialog\.summaryCategoriesLabel': 'Selected categories'/)
+  assert.match(client, /'dialog\.summaryCategoriesLabel': '已选类别'/)
+  assert.match(client, /'dialog\.summaryDirectoryCount': '/)
 })
